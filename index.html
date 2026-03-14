@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,281 +11,261 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=DM+Mono:wght@300;400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400;1,500&family=DM+Mono:wght@300;400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <script defer src="main.js"></script>
 </head>
 <body>
-    <div class="panel">
+<div class="panel">
 
-        <!-- Scientific illustration: measurement reticle (top-right ghost) -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" class="illus-reticle" aria-hidden="true">
-            <!-- Outer measurement ring -->
-            <circle cx="100" cy="100" r="93" stroke-width="0.6"/>
-            <!-- Dashed orbital ring -->
-            <circle cx="100" cy="100" r="66" stroke-width="0.4" stroke-dasharray="2.5 5.5"/>
-            <!-- Solid mid ring -->
-            <circle cx="100" cy="100" r="43" stroke-width="0.4"/>
-            <!-- Inner ring -->
-            <circle cx="100" cy="100" r="19" stroke-width="0.35"/>
-            <!-- Center dot -->
-            <circle cx="100" cy="100" r="2.5" fill="currentColor" stroke="none"/>
+    <!-- Registration corner marks -->
+    <span class="corner corner-tl" aria-hidden="true">+</span>
+    <span class="corner corner-tr" aria-hidden="true">+</span>
+    <span class="corner corner-bl" aria-hidden="true">+</span>
+    <span class="corner corner-br" aria-hidden="true">+</span>
 
-            <!-- Crosshairs — stop at inner ring -->
-            <line x1="7" y1="100" x2="81" y2="100" stroke-width="0.5"/>
-            <line x1="119" y1="100" x2="193" y2="100" stroke-width="0.5"/>
-            <line x1="100" y1="7" x2="100" y2="81" stroke-width="0.5"/>
-            <line x1="100" y1="119" x2="100" y2="193" stroke-width="0.5"/>
-
-            <!-- Diagonal hairlines (45°) -->
-            <line x1="34" y1="34" x2="72" y2="72" stroke-width="0.3" opacity="0.5"/>
-            <line x1="166" y1="34" x2="128" y2="72" stroke-width="0.3" opacity="0.5"/>
-            <line x1="34" y1="166" x2="72" y2="128" stroke-width="0.3" opacity="0.5"/>
-            <line x1="166" y1="166" x2="128" y2="128" stroke-width="0.3" opacity="0.5"/>
-
-            <!-- Major tick marks — every 30°, 12 positions -->
-            <g stroke-width="1.1">
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(0,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(30,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(60,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(90,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(120,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(150,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(180,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(210,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(240,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(270,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(300,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="20" transform="rotate(330,100,100)"/>
-            </g>
-
-            <!-- Minor tick marks — every 10°, skip 30° positions (24 ticks) -->
-            <g stroke-width="0.45">
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(10,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(20,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(40,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(50,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(70,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(80,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(100,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(110,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(130,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(140,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(160,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(170,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(190,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(200,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(220,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(230,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(250,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(260,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(280,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(290,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(310,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(320,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(340,100,100)"/>
-                <line x1="100" y1="7" x2="100" y2="14" transform="rotate(350,100,100)"/>
-            </g>
-
-            <!-- Cardinal radius labels -->
-            <text x="103" y="29" font-size="5.5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.8">000°</text>
-            <text x="103" y="29" font-size="5.5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.8" transform="rotate(90,100,100)">090°</text>
-            <text x="103" y="29" font-size="5.5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.8" transform="rotate(180,100,100)">180°</text>
-            <text x="103" y="29" font-size="5.5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.8" transform="rotate(270,100,100)">270°</text>
-
-            <!-- Ring radius annotations -->
-            <text x="138" y="99" font-size="5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.55">r₁</text>
-            <text x="161" y="99" font-size="5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.55">r₂</text>
-            <text x="185" y="99" font-size="5" fill="currentColor" stroke="none" font-family="monospace" opacity="0.55">r₃</text>
-        </svg>
-
-        <!-- Scientific illustration: Bohr atom (bottom-left ghost) -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none" stroke="currentColor" class="illus-atom" aria-hidden="true">
-            <!-- Nucleus -->
-            <circle cx="70" cy="70" r="6" fill="currentColor" stroke="none" opacity="0.6"/>
-            <circle cx="70" cy="70" r="3" fill="currentColor" stroke="none" opacity="0.4"/>
-
-            <!-- Orbital 1 — circular -->
-            <ellipse cx="70" cy="70" rx="28" ry="28" stroke-width="0.5"/>
-            <!-- Electron on orbit 1 -->
-            <circle cx="98" cy="70" r="2.5" fill="currentColor" stroke="none"/>
-
-            <!-- Orbital 2 — tilted ellipse -->
-            <ellipse cx="70" cy="70" rx="50" ry="22" stroke-width="0.4" transform="rotate(-35,70,70)"/>
-            <!-- Electron on orbit 2 -->
-            <circle cx="70" cy="70" r="2.5" fill="currentColor" stroke="none" transform="translate(46,-10) rotate(35,24,10)"/>
-
-            <!-- Orbital 3 — tilted other way -->
-            <ellipse cx="70" cy="70" rx="50" ry="22" stroke-width="0.4" transform="rotate(35,70,70)"/>
-            <!-- Electron on orbit 3 -->
-            <circle cx="118" cy="82" r="2.5" fill="currentColor" stroke="none"/>
-
-            <!-- Outer shell — circle -->
-            <circle cx="70" cy="70" r="63" stroke-width="0.35" stroke-dasharray="1.5 4"/>
-        </svg>
-
-        <header class="panel-header">
-            <div class="clock-block">
-                <time class="clock-time" id="clock" aria-label="hora atual">
-                    <span id="clock-h">--</span><span class="clock-colon" aria-hidden="true">:</span><span id="clock-m">--</span>
-                </time>
-                <span class="clock-date" id="date">&nbsp;</span>
-                <span class="clock-greeting" id="greeting" aria-live="polite"></span>
-            </div>
-            <div class="header-controls">
-                <button class="btn-add" id="open-dialog" aria-label="Adicionar site">
-                    <span aria-hidden="true">＋</span> Adicionar site
-                </button>
-                <button class="btn-edit" id="toggle-edit" aria-pressed="false">Editar</button>
-                <button class="btn-theme" data-theme-toggle aria-label="Mudar tema">
-                    <div class="toggle-track">
-                        <div class="toggle-knob"></div>
-                    </div>
-                    <span class="toggle-label" id="theme-label">Claro</span>
-                </button>
-            </div>
-        </header>
-
-        <dialog id="add-dialog" aria-labelledby="dialog-title">
-            <form id="add-form" novalidate>
-                <div class="dialog-header">
-                    <h2 class="dialog-title" id="dialog-title">Adicionar site</h2>
-                    <button type="button" class="dialog-close" id="close-dialog" aria-label="Fechar">×</button>
-                </div>
-
-                <div class="field">
-                    <label class="field-label" for="site-url">URL</label>
-                    <input class="field-input" type="url" id="site-url"
-                           placeholder="https://exemplo.com" autocomplete="url" required>
-                    <span class="field-error" id="url-error" hidden>URL inválida</span>
-                </div>
-
-                <div class="field">
-                    <label class="field-label" for="site-name">Nome</label>
-                    <input class="field-input" type="text" id="site-name"
-                           placeholder="Nome que aparece na lista" required>
-                    <span class="field-error" id="name-error" hidden>Informe um nome</span>
-                </div>
-
-                <div class="field">
-                    <label class="field-label" for="site-category">Categoria</label>
-                    <select class="field-input field-select" id="site-category" required>
-                        <option value="">Escolher categoria…</option>
-                        <!-- populated by JS -->
-                        <option value="__new__">＋ Nova categoria</option>
-                    </select>
-                    <span class="field-error" id="cat-error" hidden>Escolha uma categoria</span>
-                </div>
-
-                <div class="field" id="new-category-field" hidden>
-                    <label class="field-label" for="new-category-name">Nome da nova categoria</label>
-                    <input class="field-input" type="text" id="new-category-name"
-                           placeholder="ex: Finanças">
-                    <span class="field-error" id="newcat-error" hidden>Informe o nome da categoria</span>
-                </div>
-
-                <div class="dialog-actions">
-                    <button type="submit" class="btn-submit">Adicionar</button>
-                </div>
-            </form>
-        </dialog>
-
-        <main class="link-grid">
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Criação</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://www.3dfordesigners.com/products/intro-to-cinema-4d-for-designers" target="_blank" rel="noopener noreferrer">3D For Designers</a>
-                    <a class="btn" href="https://www.are.na/" target="_blank" rel="noopener noreferrer">are.na</a>
-                    <a class="btn" href="https://codepen.io/" target="_blank" rel="noopener noreferrer">CodePen</a>
-                    <a class="btn" href="https://www.domestika.org/" target="_blank" rel="noopener noreferrer">Domestika</a>
-                    <a class="btn" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble</a>
-                    <a class="btn" href="https://br.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-                    <a class="btn" href="https://timrodenbroeker.de/" target="_blank" rel="noopener noreferrer">Tim Rodenbröker</a>
-                </div>
-            </section>
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Social</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
-                    <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a class="btn" href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer">Telegram</a>
-                    <a class="btn" href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer">Tumblr</a>
-                    <a class="btn" href="https://twitter.com/home" target="_blank" rel="noopener noreferrer">Twitter</a>
-                    <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </div>
-            </section>
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Entretenimento</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://play.hbomax.com/" target="_blank" rel="noopener noreferrer">HBO Max</a>
-                    <a class="btn" href="https://www.hoyolab.com/" target="_blank" rel="noopener noreferrer">Hoyolab</a>
-                    <a class="btn" href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
-                    <a class="btn" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">Prime Video</a>
-                    <a class="btn" href="https://www.starplus.com/home" target="_blank" rel="noopener noreferrer">Star+</a>
-                    <a class="btn" href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch</a>
-                    <a class="btn" href="https://ultra.tf/" target="_blank" rel="noopener noreferrer">Ultra</a>
-                    <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </div>
-            </section>
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Aprendizado</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://cursos.fluencyacademy.io/library" target="_blank" rel="noopener noreferrer">Fluency Academy</a>
-                    <a class="btn" href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer">Goodreads</a>
-                    <a class="btn" href="https://moodle.ufsc.br/" target="_blank" rel="noopener noreferrer">Moodle</a>
-                    <a class="btn" href="https://skillshare.com/" target="_blank" rel="noopener noreferrer">Skillshare</a>
-                </div>
-            </section>
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Produtividade</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer">Dropbox</a>
-                    <a class="btn" href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer">Google Drive</a>
-                    <a class="btn" href="https://keep.google.com/u/0/" target="_blank" rel="noopener noreferrer">Google Keep</a>
-                    <a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a>
-                    <a class="btn" href="https://app.milanote.com/" target="_blank" rel="noopener noreferrer">Milanote</a>
-                    <a class="btn" href="https://miro.com/app/" target="_blank" rel="noopener noreferrer">Miro</a>
-                    <a class="btn" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">Notion</a>
-                    <a class="btn" href="https://mail.protonmail.com/login" target="_blank" rel="noopener noreferrer">Proton Mail</a>
-                    <a class="btn" href="https://app.raindrop.io/" target="_blank" rel="noopener noreferrer">Raindrop</a>
-                </div>
-            </section>
-
-            <section class="group">
-                <header class="group-header">
-                    <span class="group-label">Compras</span>
-                    <span class="group-rule"></span>
-                </header>
-                <div class="group-links">
-                    <a class="btn" href="https://www.amazon.com.br/" target="_blank" rel="noopener noreferrer">Amazon</a>
-                    <a class="btn" href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener noreferrer">Correios</a>
-                    <a class="btn" href="https://purchase.hotmart.com/purchase" target="_blank" rel="noopener noreferrer">Hotmart</a>
-                    <a class="btn" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">Mercado Livre</a>
-                    <a class="btn" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">Shopee</a>
-                </div>
-            </section>
-
-        </main>
-        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <!-- System metadata bar + controls -->
+    <div class="sys-bar">
+        <div class="sys-left">
+            <span class="sys-id">SYS.ID: HOME-01</span>
+            <button class="btn-add" id="open-dialog" aria-label="Adicionar site">＋ Adicionar</button>
+            <button class="btn-edit" id="toggle-edit" aria-pressed="false">Editar</button>
+        </div>
+        <div class="sys-right">
+            <button class="btn-theme" data-theme-toggle aria-label="Mudar tema">
+                <div class="toggle-track"><div class="toggle-knob"></div></div>
+                <span class="toggle-label" id="theme-label">Escuro</span>
+            </button>
+            <span class="sys-status">STATUS: ONLINE</span>
+        </div>
     </div>
+
+    <!-- Hero: clock + grain sphere -->
+    <header class="panel-header">
+        <div class="clock-block">
+            <time class="clock-time" id="clock" aria-label="hora atual">
+                <span id="clock-h">--</span><span class="clock-colon" aria-hidden="true">:</span><span id="clock-m">--</span>
+            </time>
+            <span class="clock-date" id="date">&nbsp;</span>
+            <span class="clock-greeting" id="greeting" aria-live="polite"></span>
+        </div>
+
+        <!-- Grain sphere — the stochastic half-sphere illustration -->
+        <div class="hero-sphere" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+                <defs>
+                    <!-- Grain / stochastic threshold filter -->
+                    <filter id="f-grain" x="-5%" y="-5%" width="110%" height="110%"
+                            color-interpolation-filters="sRGB">
+                        <!-- Fractal noise texture -->
+                        <feTurbulence type="fractalNoise" baseFrequency="0.88"
+                                      numOctaves="4" stitchTiles="stitch" result="noise"/>
+                        <!-- Threshold to binary grain: A = 4×R_noise − 1.6 (≈50% density) -->
+                        <feColorMatrix in="noise" type="matrix"
+                            values="0 0 0 0 0
+                                    0 0 0 0 0
+                                    0 0 0 0 0
+                                    4 0 0 0 -1.6"
+                            result="grain"/>
+                        <!-- Clip grain to the source shape -->
+                        <feComposite in="SourceGraphic" in2="grain" operator="in"/>
+                    </filter>
+
+                    <!-- Radial gradient mask: lit top-right → shadow bottom-left -->
+                    <radialGradient id="sph-light" cx="67%" cy="32%" r="66%">
+                        <stop offset="0%"   stop-color="white" stop-opacity="1"/>
+                        <stop offset="38%"  stop-color="white" stop-opacity="0.92"/>
+                        <stop offset="68%"  stop-color="white" stop-opacity="0.38"/>
+                        <stop offset="100%" stop-color="white" stop-opacity="0.02"/>
+                    </radialGradient>
+
+                    <!-- Apply lighting gradient as an alpha mask on the grain sphere -->
+                    <mask id="sph-mask">
+                        <circle cx="250" cy="250" r="244" fill="url(#sph-light)"/>
+                    </mask>
+
+                    <!-- Clip sphere to right half only -->
+                    <clipPath id="sph-clip-r">
+                        <rect x="250" y="0" width="250" height="500"/>
+                    </clipPath>
+                </defs>
+
+                <!-- Full circle outline — very faint ring -->
+                <circle cx="250" cy="250" r="244"
+                        fill="none" stroke="currentColor"
+                        stroke-width="0.6" opacity="0.18"/>
+
+                <!-- Left-half arc — slightly more visible (the "empty" hemisphere) -->
+                <!-- Arc from top (250,6) to bottom (250,494) going left -->
+                <path d="M 250 6 A 244 244 0 0 0 250 494"
+                      fill="none" stroke="currentColor"
+                      stroke-width="0.6" opacity="0.32"/>
+
+                <!-- Grain sphere — right half only, masked by radial gradient -->
+                <circle cx="250" cy="250" r="244"
+                        fill="currentColor"
+                        clip-path="url(#sph-clip-r)"
+                        mask="url(#sph-mask)"
+                        filter="url(#f-grain)"/>
+
+                <!-- Technical annotations — in the left empty space -->
+                <g opacity="0.35" font-family="monospace" fill="currentColor" font-size="7.5">
+                    <!-- Annotation 1: pointing to the left arc curve -->
+                    <line x1="136" y1="190" x2="214" y2="225"
+                          stroke="currentColor" stroke-width="0.5"/>
+                    <text x="130" y="187" text-anchor="end">CUBIC BEZIER [75,25 25,75]</text>
+
+                    <!-- Annotation 2: pointing to the grain threshold boundary -->
+                    <line x1="130" y1="328" x2="228" y2="312"
+                          stroke="currentColor" stroke-width="0.5"/>
+                    <text x="124" y="325" text-anchor="end">STOCHASTIC THRESHOLD</text>
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Dialog: add site -->
+    <dialog id="add-dialog" aria-labelledby="dialog-title">
+        <form id="add-form" novalidate>
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="dialog-title">Adicionar site</h2>
+                <button type="button" class="dialog-close" id="close-dialog" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="site-url">URL</label>
+                <input class="field-input" type="url" id="site-url"
+                       placeholder="https://exemplo.com" autocomplete="url" required>
+                <span class="field-error" id="url-error" hidden>URL inválida</span>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="site-name">Nome</label>
+                <input class="field-input" type="text" id="site-name"
+                       placeholder="Nome que aparece na lista" required>
+                <span class="field-error" id="name-error" hidden>Informe um nome</span>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="site-category">Categoria</label>
+                <select class="field-input field-select" id="site-category" required>
+                    <option value="">Escolher categoria…</option>
+                    <option value="__new__">＋ Nova categoria</option>
+                </select>
+                <span class="field-error" id="cat-error" hidden>Escolha uma categoria</span>
+            </div>
+
+            <div class="field" id="new-category-field" hidden>
+                <label class="field-label" for="new-category-name">Nova categoria</label>
+                <input class="field-input" type="text" id="new-category-name"
+                       placeholder="ex: Finanças">
+                <span class="field-error" id="newcat-error" hidden>Informe o nome da categoria</span>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="submit" class="btn-submit">Adicionar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Link grid -->
+    <main class="link-grid">
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Criação</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://www.3dfordesigners.com/products/intro-to-cinema-4d-for-designers" target="_blank" rel="noopener noreferrer">3D For Designers</a>
+                <a class="btn" href="https://www.are.na/" target="_blank" rel="noopener noreferrer">are.na</a>
+                <a class="btn" href="https://codepen.io/" target="_blank" rel="noopener noreferrer">CodePen</a>
+                <a class="btn" href="https://www.domestika.org/" target="_blank" rel="noopener noreferrer">Domestika</a>
+                <a class="btn" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble</a>
+                <a class="btn" href="https://br.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                <a class="btn" href="https://timrodenbroeker.de/" target="_blank" rel="noopener noreferrer">Tim Rodenbröker</a>
+            </div>
+        </section>
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Social</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="btn" href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a class="btn" href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer">Tumblr</a>
+                <a class="btn" href="https://twitter.com/home" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </section>
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Entretenimento</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://play.hbomax.com/" target="_blank" rel="noopener noreferrer">HBO Max</a>
+                <a class="btn" href="https://www.hoyolab.com/" target="_blank" rel="noopener noreferrer">Hoyolab</a>
+                <a class="btn" href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
+                <a class="btn" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">Prime Video</a>
+                <a class="btn" href="https://www.starplus.com/home" target="_blank" rel="noopener noreferrer">Star+</a>
+                <a class="btn" href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch</a>
+                <a class="btn" href="https://ultra.tf/" target="_blank" rel="noopener noreferrer">Ultra</a>
+                <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+        </section>
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Aprendizado</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://cursos.fluencyacademy.io/library" target="_blank" rel="noopener noreferrer">Fluency Academy</a>
+                <a class="btn" href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer">Goodreads</a>
+                <a class="btn" href="https://moodle.ufsc.br/" target="_blank" rel="noopener noreferrer">Moodle</a>
+                <a class="btn" href="https://skillshare.com/" target="_blank" rel="noopener noreferrer">Skillshare</a>
+            </div>
+        </section>
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Produtividade</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer">Dropbox</a>
+                <a class="btn" href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer">Google Drive</a>
+                <a class="btn" href="https://keep.google.com/u/0/" target="_blank" rel="noopener noreferrer">Google Keep</a>
+                <a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a>
+                <a class="btn" href="https://app.milanote.com/" target="_blank" rel="noopener noreferrer">Milanote</a>
+                <a class="btn" href="https://miro.com/app/" target="_blank" rel="noopener noreferrer">Miro</a>
+                <a class="btn" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">Notion</a>
+                <a class="btn" href="https://mail.protonmail.com/login" target="_blank" rel="noopener noreferrer">Proton Mail</a>
+                <a class="btn" href="https://app.raindrop.io/" target="_blank" rel="noopener noreferrer">Raindrop</a>
+            </div>
+        </section>
+
+        <section class="group">
+            <header class="group-header">
+                <span class="group-label">Compras</span>
+                <span class="group-rule"></span>
+            </header>
+            <div class="group-links">
+                <a class="btn" href="https://www.amazon.com.br/" target="_blank" rel="noopener noreferrer">Amazon</a>
+                <a class="btn" href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener noreferrer">Correios</a>
+                <a class="btn" href="https://purchase.hotmart.com/purchase" target="_blank" rel="noopener noreferrer">Hotmart</a>
+                <a class="btn" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">Mercado Livre</a>
+                <a class="btn" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">Shopee</a>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
 </body>
 </html>

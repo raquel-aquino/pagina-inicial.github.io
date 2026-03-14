@@ -1,43 +1,39 @@
 /* ============================================================
-   Scientific Naturalist — Personal Start Page
-   Washed monochrome · Field guide typography · Grain texture
+   Scientific Dark — Start Page
+   Reference: zen.ai Variant identity system
+   Stochastic grain · System metadata · Monochrome
    ============================================================ */
 
-/* --- Tokens --- */
 :root {
-  --btn-radius: 2px;
+  --btn-radius: 1px;
   --transition: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme="light"] {
-  --bg:             oklch(95% 0.005 75);
-  --surface:        oklch(97% 0.004 70);
+  --bg:             oklch(93% 0.007 75);
+  --surface:        oklch(96% 0.005 70);
   --surface-hi:     oklch(99% 0.002 70);
-  --surface-lo:     oklch(91% 0.008 75);
-  --text-primary:   oklch(16% 0.010 265);
-  --text-secondary: oklch(36% 0.010 265);
-  --text-muted:     oklch(58% 0.007 265);
-  --accent:         oklch(32% 0.028 195);
-  --border:         oklch(84% 0.007 80);
-  --shadow-dark:    oklch(72% 0.010 80);
-  --shadow-light:   oklch(100% 0 0 / 0.8);
-  --toggle-track:   oklch(85% 0.009 75);
+  --surface-lo:     oklch(88% 0.010 75);
+  --text-primary:   oklch(13% 0.010 265);
+  --text-secondary: oklch(33% 0.010 265);
+  --text-muted:     oklch(54% 0.007 265);
+  --accent:         oklch(30% 0.028 195);
+  --border:         oklch(80% 0.008 80);
+  --toggle-track:   oklch(83% 0.010 75);
 }
 
 [data-theme="dark"] {
-  --bg:             oklch(11% 0.008 265);
-  --surface:        oklch(15.5% 0.008 265);
-  --surface-hi:     oklch(21% 0.009 265);
-  --surface-lo:     oklch(8%   0.006 265);
-  --text-primary:   oklch(92% 0.005 80);
-  --text-secondary: oklch(65% 0.008 80);
-  --text-muted:     oklch(42% 0.006 265);
-  --accent:         oklch(68% 0.032 195);
-  --border:         oklch(22% 0.008 265);
-  --shadow-dark:    oklch(4%  0.004 265 / 0.9);
-  --shadow-light:   oklch(28% 0.008 265 / 0.5);
-  --toggle-track:   oklch(20% 0.008 265);
+  --bg:             oklch(8% 0.005 265);
+  --surface:        oklch(11.5% 0.006 265);
+  --surface-hi:     oklch(17% 0.007 265);
+  --surface-lo:     oklch(5.5% 0.004 265);
+  --text-primary:   oklch(89% 0.005 80);
+  --text-secondary: oklch(56% 0.006 80);
+  --text-muted:     oklch(36% 0.005 265);
+  --accent:         oklch(70% 0.028 195);
+  --border:         oklch(19% 0.006 265);
+  --toggle-track:   oklch(17% 0.006 265);
 }
 
 /* --- Reset --- */
@@ -66,145 +62,105 @@ body::before {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.038;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 340px 340px;
 }
 
-[data-theme="dark"] body::before {
-  opacity: 0.075;
-}
+[data-theme="dark"] body::before { opacity: 0.065; }
 
-/* --- Panel wrapper --- */
+/* --- Panel --- */
 .panel {
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
   position: relative;
   overflow: hidden;
 }
 
 /* ============================================================
-   SCIENTIFIC ILLUSTRATIONS
+   CORNER REGISTRATION MARKS
    ============================================================ */
-
-/* Large reticle — top right corner, ghost behind everything */
-.illus-reticle {
+.corner {
   position: absolute;
-  top: clamp(-80px, -8vw, -60px);
-  right: clamp(-80px, -8vw, -60px);
-  width: clamp(300px, 38vw, 520px);
-  height: clamp(300px, 38vw, 520px);
-  opacity: 0.055;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--text-muted);
+  opacity: 0.45;
+  z-index: 10;
   pointer-events: none;
-  color: var(--text-primary);
-  transition: opacity var(--transition-slow);
+  user-select: none;
 }
-
-[data-theme="dark"] .illus-reticle {
-  opacity: 0.07;
-}
-
-/* Small atom — bottom left corner */
-.illus-atom {
-  position: absolute;
-  bottom: clamp(-60px, -6vw, -40px);
-  left: clamp(-50px, -5vw, -30px);
-  width: clamp(160px, 18vw, 240px);
-  height: clamp(160px, 18vw, 240px);
-  opacity: 0.04;
-  pointer-events: none;
-  color: var(--text-primary);
-  transition: opacity var(--transition-slow);
-}
-
-[data-theme="dark"] .illus-atom {
-  opacity: 0.055;
-}
+.corner-tl { top: clamp(0.7rem, 1.5vw, 1rem);    left: clamp(0.7rem, 1.5vw, 1rem); }
+.corner-tr { top: clamp(0.7rem, 1.5vw, 1rem);    right: clamp(0.7rem, 1.5vw, 1rem); }
+.corner-bl { bottom: clamp(0.7rem, 1.5vw, 1rem); left: clamp(0.7rem, 1.5vw, 1rem); }
+.corner-br { bottom: clamp(0.7rem, 1.5vw, 1rem); right: clamp(0.7rem, 1.5vw, 1rem); }
 
 /* ============================================================
-   HEADER
+   SYSTEM BAR
    ============================================================ */
-.panel-header {
+.sys-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(0.5rem, 1vw, 0.65rem) 0;
   border-bottom: 1px solid var(--border);
-  margin-bottom: clamp(3rem, 7vw, 5.5rem);
-}
-
-.clock-block {
-  animation: fadeSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.05s both;
-}
-
-.header-controls {
-  animation: fadeSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* --- Clock block --- */
-.clock-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.clock-time {
-  display: block;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
   font-family: 'DM Mono', monospace;
-  font-weight: 300;
-  font-size: clamp(5rem, 17vw, 12rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-  transition: color var(--transition-slow);
-}
-
-/* Dim, slow blink — not urgent, just alive */
-.clock-colon {
-  display: inline-block;
-  animation: colonBlink 1s steps(1, end) infinite alternate;
-  color: var(--text-muted);
-}
-
-@keyframes colonBlink {
-  from { opacity: 0.6; }
-  to   { opacity: 0; }
-}
-
-.clock-date {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 400;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-size: clamp(0.5rem, 0.85vw, 0.58rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
+  animation: fadeSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
-.clock-greeting {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 400;
-  font-size: 0.63rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+.sys-left,
+.sys-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.sys-id {
+  letter-spacing: 0.14em;
   color: var(--text-muted);
-  opacity: 0.5;
-  transition: opacity var(--transition-slow);
 }
 
-/* --- Theme Toggle --- */
+.sys-status { letter-spacing: 0.14em; }
+
+/* Sys-bar buttons — inline text style */
+.btn-add,
+.btn-edit {
+  font-family: 'DM Mono', monospace;
+  font-size: inherit;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.btn-add::before,
+.btn-edit::before { content: '['; margin-right: 0.1em; }
+
+.btn-add::after,
+.btn-edit::after  { content: ']'; margin-left: 0.1em; }
+
+.btn-add:hover,
+.btn-edit:hover { color: var(--text-secondary); }
+
+.btn-edit.is-active { color: var(--text-primary); }
+
+/* Theme toggle — compact in sys-bar */
 .btn-theme {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   cursor: pointer;
   background: none;
   border: none;
@@ -212,43 +168,115 @@ body::before {
   user-select: none;
 }
 
-.toggle-track {
-  width: 2.75rem;
-  height: 1.35rem;
-  background: var(--toggle-track);
-  border-radius: 0.675rem;
-  position: relative;
-  border: 1px solid var(--border);
-  transition: background var(--transition-slow), border-color var(--transition-slow);
-}
-
-.toggle-knob {
-  width: 0.95rem;
-  height: 0.95rem;
-  border-radius: 50%;
-  position: absolute;
-  top: 50%;
-  left: 0.17rem;
-  transform: translateY(-50%);
-  background: var(--surface-hi);
-  border: 1px solid var(--border);
-  transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1), background 0.28s, border-color 0.28s;
-}
-
-[data-theme="dark"] .toggle-knob {
-  left: 1.48rem;
-  background: var(--accent);
-  border-color: var(--accent);
-}
+/* Hide the visual toggle track in the sys-bar context; show minimal text */
+.toggle-track { display: none; }
 
 .toggle-label {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.57rem;
-  letter-spacing: 0.24em;
+  font-family: 'DM Mono', monospace;
+  font-size: inherit;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
   transition: color var(--transition-slow);
+}
+
+.toggle-label::before { content: '['; margin-right: 0.1em; }
+.toggle-label::after  { content: ']'; margin-left: 0.1em; }
+
+.btn-theme:hover .toggle-label { color: var(--text-secondary); }
+
+/* ============================================================
+   HERO — Clock + Sphere
+   ============================================================ */
+.panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+  /* Allow sphere to bleed outside */
+  overflow: visible;
+}
+
+.clock-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.05s both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Clock time — enormous DM Mono, instrument readout */
+.clock-time {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  font-size: clamp(5.5rem, 18vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-slow);
+}
+
+.clock-colon {
+  display: inline-block;
+  animation: colonBlink 1s steps(1, end) infinite alternate;
+  color: var(--text-muted);
+}
+
+@keyframes colonBlink {
+  from { opacity: 0.5; }
+  to   { opacity: 0; }
+}
+
+.clock-date {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-size: clamp(0.55rem, 0.9vw, 0.65rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.clock-greeting {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-size: clamp(0.52rem, 0.85vw, 0.6rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.45;
+  transition: opacity var(--transition-slow);
+}
+
+/* ============================================================
+   SPHERE ILLUSTRATION
+   ============================================================ */
+.hero-sphere {
+  flex-shrink: 0;
+  width: clamp(260px, 46vw, 580px);
+  height: clamp(260px, 9vw, 580px);
+  /* Bleed off top and right edges */
+  margin-top: clamp(-3rem, -6vw, -6rem);
+  margin-right: clamp(-2rem, -4vw, -4rem);
+  pointer-events: none;
+  animation: fadeSlideUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+.hero-sphere svg {
+  width: 80%;
+  height: 80%;
+  color: var(--text-primary);
 }
 
 /* ============================================================
@@ -258,15 +286,17 @@ body::before {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
   gap: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3.5vw, 3rem);
+  counter-reset: fig-counter;
 }
 
 /* ============================================================
-   GROUP SECTION
+   GROUP / CATEGORY
    ============================================================ */
 .group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  counter-increment: fig-counter;
 
   opacity: 0;
   transform: translateY(10px);
@@ -284,36 +314,34 @@ body::before {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Group header --- */
 .group-header {
   display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.4rem;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.3rem;
 }
 
-/* Category name — italic serif, like a naturalist's field note */
+/* FIG counter prefix */
 .group-label {
   display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  align-items: baseline;
+  gap: 0.5rem;
   font-family: 'EB Garamond', Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
-/* Small dash — like a specimen marker */
 .group-label::before {
-  content: '';
-  display: inline-block;
-  width: 18px;
-  height: 1px;
-  background: var(--text-muted);
-  flex-shrink: 0;
+  content: 'FIG ' counter(fig-counter, decimal-leading-zero) '·';
+  font-family: 'DM Mono', monospace;
+  font-style: normal;
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
   opacity: 0.7;
 }
 
@@ -324,31 +352,27 @@ body::before {
   background: var(--border);
 }
 
-/* --- Links container --- */
 .group-links {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.18rem;
 }
 
 /* ============================================================
-   BUTTON — minimal text links
+   LINK BUTTONS — minimal text
    ============================================================ */
 .btn {
   display: flex;
   align-items: center;
-  padding: 0.38rem 0;
-
+  padding: 0.35rem 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid transparent;
-
   color: var(--text-secondary);
   font-family: 'Work Sans', sans-serif;
   font-weight: 400;
   font-size: 0.875rem;
   letter-spacing: 0.01em;
-
   cursor: pointer;
   user-select: none;
   transition:
@@ -370,60 +394,6 @@ body::before {
 }
 
 /* ============================================================
-   HEADER CONTROLS
-   ============================================================ */
-.header-controls {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-/* Shared ghost-button base */
-.btn-add,
-.btn-edit {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.78rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--btn-radius);
-  color: var(--text-muted);
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.67rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    color var(--transition),
-    border-color var(--transition),
-    background-color var(--transition);
-}
-
-.btn-add:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-edit:hover {
-  border-color: var(--text-secondary);
-  color: var(--text-secondary);
-}
-
-.btn-edit.is-active {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--surface);
-}
-
-.btn-add:active,
-.btn-edit:active {
-  opacity: 0.75;
-  transition-duration: 0.07s;
-}
-
-/* ============================================================
    EDIT MODE
    ============================================================ */
 .link-item {
@@ -432,10 +402,7 @@ body::before {
   gap: 0.3rem;
 }
 
-.link-item .btn {
-  flex: 1;
-  min-width: 0;
-}
+.link-item .btn { flex: 1; min-width: 0; }
 
 .drag-handle {
   display: none;
@@ -491,7 +458,7 @@ body::before {
   flex-shrink: 0;
   background: transparent;
   border: none;
-  border-radius: 2px;
+  border-radius: 1px;
   color: var(--text-muted);
   font-size: 1.1rem;
   line-height: 1;
@@ -515,14 +482,10 @@ body::before {
   background-color: oklch(52% 0.2 25 / 0.08);
 }
 
-.link-grid.is-editing .link-item .btn {
-  pointer-events: none;
-}
+.link-grid.is-editing .link-item .btn { pointer-events: none; }
 
 .link-item.is-dragging,
-.group.is-dragging {
-  opacity: 0.3;
-}
+.group.is-dragging { opacity: 0.3; }
 
 .link-item.drop-before { box-shadow: 0 -2px 0 var(--accent); }
 .link-item.drop-after  { box-shadow: 0  2px 0 var(--accent); }
@@ -536,7 +499,7 @@ body::before {
 .group-links.drag-over-links {
   outline: 1px dashed var(--border);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 1px;
   min-height: 2rem;
 }
 
@@ -553,14 +516,14 @@ dialog {
   padding: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  box-shadow: 0 16px 64px oklch(0% 0 0 / 0.12);
+  border-radius: 1px;
+  box-shadow: 0 20px 80px oklch(0% 0 0 / 0.35);
   color: var(--text-primary);
   outline: none;
 }
 
 dialog::backdrop {
-  background: oklch(0% 0 0 / 0.22);
+  background: oklch(0% 0 0 / 0.55);
   backdrop-filter: blur(4px);
 }
 
@@ -599,7 +562,6 @@ dialog[open] {
   margin: 0;
 }
 
-/* Override the ::before from old CSS */
 .dialog-title::before { display: none; }
 
 .dialog-close {
@@ -611,7 +573,7 @@ dialog[open] {
   color: var(--text-muted);
   cursor: pointer;
   transition: color var(--transition);
-  border-radius: 2px;
+  border-radius: 1px;
 }
 
 .dialog-close:hover { color: var(--text-primary); }
@@ -623,9 +585,9 @@ dialog[open] {
 }
 
 .field-label {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.63rem;
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-size: 0.6rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -646,7 +608,7 @@ dialog[open] {
   -webkit-appearance: none;
 }
 
-.field-input:focus { border-color: var(--accent); }
+.field-input:focus        { border-color: var(--accent); }
 .field-input::placeholder { color: var(--text-muted); }
 
 .field-select {
@@ -658,8 +620,8 @@ dialog[open] {
 }
 
 .field-error {
-  font-size: 0.72rem;
-  color: oklch(52% 0.2 25);
+  font-size: 0.7rem;
+  color: oklch(55% 0.2 25);
   letter-spacing: 0.02em;
 }
 
@@ -672,22 +634,22 @@ dialog[open] {
 }
 
 .btn-submit {
-  padding: 0.48rem 1.3rem;
+  padding: 0.45rem 1.3rem;
   background: var(--text-primary);
   border: 1px solid var(--text-primary);
   border-radius: var(--btn-radius);
-  color: var(--surface);
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  color: var(--bg);
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
   transition: opacity var(--transition);
 }
 
-.btn-submit:hover   { opacity: 0.82; }
-.btn-submit:active  { opacity: 0.65; transition-duration: 0.07s; }
+.btn-submit:hover  { opacity: 0.82; }
+.btn-submit:active { opacity: 0.65; transition-duration: 0.07s; }
 
 /* ============================================================
    TOAST
@@ -697,38 +659,26 @@ dialog[open] {
   bottom: 2rem;
   right: 2rem;
   z-index: 100;
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
   border-radius: var(--btn-radius);
-  box-shadow: 0 4px 24px oklch(0% 0 0 / 0.1);
+  box-shadow: 0 4px 24px oklch(0% 0 0 / 0.25);
   color: var(--text-secondary);
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.65rem;
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-size: 0.6rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   pointer-events: none;
 }
 
-.toast.toast-enter {
-  animation: toastIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
+.toast.toast-enter { animation: toastIn  0.25s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.toast.toast-exit  { animation: toastOut 0.2s  cubic-bezier(0.4, 0, 1, 1)   both; }
 
-.toast.toast-exit {
-  animation: toastOut 0.2s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes toastOut {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(4px); }
-}
+@keyframes toastIn  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(4px); } }
 
 /* ============================================================
    FOCUS-VISIBLE
@@ -736,71 +686,72 @@ dialog[open] {
 .btn:focus-visible,
 .btn-add:focus-visible,
 .btn-edit:focus-visible,
-.btn-submit:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
+.btn-submit:focus-visible,
 .btn-theme:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .dialog-close:focus-visible,
 .delete-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 1px solid var(--accent);
   outline-offset: 1px;
 }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .panel-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 0;
   }
 
-  .header-controls {
-    align-items: center;
+  .hero-sphere {
+    /* On mobile: sphere sits above the clock, smaller */
+    width: clamp(200px, 70vw, 340px);
+    height: clamp(200px, 70vw, 340px);
+    margin-top: 0;
+    margin-right: clamp(-1.5rem, -4vw, -3rem);
+    align-self: flex-end;
+    margin-bottom: -1rem;
+    order: -1; /* sphere first, then clock */
   }
 
-  .btn-theme {
-    flex-direction: row;
-    gap: 0.75rem;
+  .clock-time {
+    font-size: clamp(4.5rem, 22vw, 7rem);
   }
 
+  .sys-bar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .sys-left,
+  .sys-right {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
   .link-grid {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem 1.5rem;
   }
-
-  .illus-reticle {
-    width: 220px;
-    height: 220px;
-    top: -40px;
-    right: -40px;
-  }
-
-  .illus-atom {
-    display: none;
-  }
 }
 
 @media (max-width: 380px) {
-  .link-grid {
-    grid-template-columns: 1fr;
-  }
+  .link-grid { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
    REDUCED MOTION
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
+  .sys-bar,
   .clock-block,
-  .header-controls,
+  .hero-sphere,
   .clock-colon,
   .group,
   .drag-handle,
