@@ -1,35 +1,53 @@
+/* ============================================================
+   Retrofuturistic Braun — Personal Start Page
+   Dieter Rams aesthetic: functional, precise, physical
+   ============================================================ */
+
+/* --- Tokens --- */
 :root {
-  --grid-unit: 1rem;
-  --border-radius-base: 0.5rem;
+  --btn-radius: 5px;
+  --transition: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-[data-theme=light] {
-  --primary-light: #8abdff;
-  --primary: #6d5dfc;
-  --primary-dark: #5b0eeb;
-  --white: #FFFFFF;
-  --greyLight-1: #E4EBF5;
-  --greyLight-2: #c8d0e7;
-  --greyLight-3: #bec8e4;
-  --greyDark: #9baacf;
+[data-theme="light"] {
+  --bg:             oklch(92% 0.018 85);
+  --bg-dot:         oklch(86% 0.026 85);
+  --surface:        oklch(94.5% 0.014 83);
+  --surface-hi:     oklch(98%   0.008 80);
+  --surface-lo:     oklch(86%   0.028 85);
+  --text-primary:   oklch(20%   0.020 285);
+  --text-secondary: oklch(44%   0.038 285);
+  --text-muted:     oklch(60%   0.025 285);
+  --primary:        oklch(0.224 0.038 75);
+  --shadow-dark:    oklch(76%   0.030 85);
+  --shadow-light:   oklch(100%  0     0   / 0.88);
+  --border:         oklch(86%   0.022 83);
+  --toggle-track:   oklch(87%   0.026 83);
 }
 
-[data-theme=dark] {
-  --primary-light: #212121;
-  --primary: #6d5dfc;
-  --primary-dark: #5b0eeb;
-  --white: #262626;
-  --greyLight-1: #161722;
-  --greyLight-2: #0c0c0c;
-  --greyDark: #9a9fad;
+[data-theme="dark"] {
+  --bg:             oklch(13%   0.012 80);
+  --bg-dot:         oklch(19%   0.016 80);
+  --surface:        oklch(17.5% 0.013 80);
+  --surface-hi:     oklch(22%   0.016 80);
+  --surface-lo:     oklch(9%    0.010 80);
+  --text-primary:   oklch(91%   0.012 85);
+  --text-secondary: oklch(60%   0.022 80);
+  --text-muted:     oklch(40%   0.015 80);
+  --primary:        oklch(82.372% 0.08532 80.856);
+  --shadow-dark:    oklch(4%    0.005 80 / 0.92);
+  --shadow-light:   oklch(28%   0.015 80 / 0.55);
+  --border:         oklch(25%   0.015 80);
+  --toggle-track:   oklch(22%   0.015 80);
 }
 
-html, body {
-  font-size: 16px;
-  font-family: "Manrope", sans-serif;
-  padding: 1em 2em;
-  background: var(--greyLight-1);
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
+
+[hidden] { display: none !important; }
 
 p {
   margin: 0;
@@ -41,123 +59,810 @@ a {
   text-decoration: none;
 }
 
-.menu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* --- Base --- */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  background-color: var(--bg);
+  /* Subtle dot grid — Braun graph-paper aesthetic */
+  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
-nav {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, auto));
-  column-gap: 1em;
-  grid-auto-rows: 7em;
+/* --- Panel wrapper --- */
+.panel {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
 }
 
-/*  SEGMENTED-CONTROL */
-.segmented-control {
-  width: auto;
-  height: 4rem;
-  box-shadow: 0.3rem 0.3rem 0.6rem var(--greyLight-2), -0.2rem -0.2rem 0.5rem var(--white);
-  border-radius: 1rem;
+/* ============================================================
+   HEADER
+   ============================================================ */
+.panel-header {
   display: flex;
-  align-items: center;
-  position: relative;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
-.segmented-control input {
-  display: none;
+
+/* --- Header boot-up animation --- */
+.clock-block {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.05s both;
 }
-.segmented-control > input:checked + label {
-  transition: all 0.5s ease;
+
+.header-controls {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Clock --- */
+.clock-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.clock-time {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(4.5rem, 16vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
   color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  /* Subtle VFD warmth in dark mode */
+  transition: text-shadow var(--transition-slow), color var(--transition-slow);
 }
-.segmented-control__1, .segmented-control__2, .segmented-control__3, .segmented-control__4 {
-  width: auto;
-  height: 3.6rem;
-  font-size: 1.4rem;
-  padding: 1rem;
+
+[data-theme="dark"] .clock-time {
+  text-shadow: 0 0 80px oklch(0.894 0.11 75 / 0.22);
+}
+
+/* VFD-style colon blink — 1s on, 1s off, hard cut */
+.clock-colon {
+  display: inline-block;
+  animation: colonBlink 1s steps(1, end) infinite alternate;
+}
+
+@keyframes colonBlink {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.clock-date {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Time-of-day greeting — same register as the date, slightly more muted */
+.clock-greeting {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.6;
+  transition: opacity var(--transition-slow);
+}
+
+/* --- Theme Toggle (physical slide switch) --- */
+.btn-theme {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  gap: 0.45rem;
   cursor: pointer;
-  color: var(--greyDark);
-  transition: all 0.5s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  user-select: none;
+  text-decoration: none;
 }
-.segmented-control__1:hover, .segmented-control__2:hover, .segmented-control__3:hover, .segmented-control__4:hover {
-  color: var(--primary);
+
+.toggle-track {
+  width: 3rem;
+  height: 1.5rem;
+  background: var(--toggle-track);
+  border-radius: 0.75rem;
+  position: relative;
+  box-shadow:
+    inset 2px 2px 5px var(--shadow-dark),
+    inset -1px -1px 3px var(--shadow-light);
+  transition: background var(--transition-slow);
 }
-.segmented-control__color {
+
+[data-theme="dark"] .toggle-track {
+  background: oklch(0.894 0.11 75 / 0.22);
+}
+
+.toggle-knob {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
   position: absolute;
-  height: 3.4rem;
-  width: 6.2rem;
-  margin-left: 0.3rem;
-  border-radius: 0.8rem;
-  box-shadow: inset 0.2rem 0.2rem 0.5rem var(--greyLight-2), inset -0.2rem -0.2rem 0.5rem var(--white);
+  top: 50%;
+  left: 0.2rem;
+  transform: translateY(-50%);
+  background: linear-gradient(150deg, var(--surface-hi) 0%, var(--surface-lo) 100%);
+  box-shadow:
+    1.5px 2px 4px var(--shadow-dark),
+    -0.5px -0.5px 2px var(--shadow-light);
+  transition:
+    left 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.28s ease;
+}
+
+[data-theme="dark"] .toggle-knob {
+  left: 1.7rem;
+  background: linear-gradient(150deg, var(--primary), oklch(73.537% 0.08402 80.516));
+  box-shadow:
+    1.5px 2px 4px var(--shadow-dark),
+    0 0 8px oklch(73.537% 0.08402 80.516 / 0.35);
+}
+
+.toggle-label {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition-slow);
+}
+
+/* ============================================================
+   LINK GRID
+   ============================================================ */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+}
+
+/* ============================================================
+   GROUP SECTION
+   ============================================================ */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: groupIn 0.35s ease-out forwards;
+}
+
+.group:nth-child(1) { animation-delay: 0.04s; }
+.group:nth-child(2) { animation-delay: 0.09s; }
+.group:nth-child(3) { animation-delay: 0.14s; }
+.group:nth-child(4) { animation-delay: 0.19s; }
+.group:nth-child(5) { animation-delay: 0.24s; }
+.group:nth-child(6) { animation-delay: 0.29s; }
+
+@keyframes groupIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Group header row --- */
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Small indicator square — like a panel section marker */
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.group-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  border-radius: 1px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* Thin rule extending from the label — like a panel divider */
+.group-rule {
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* --- Links container --- */
+.group-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ============================================================
+   BUTTON — Flat, precise, Braun specification-label style
+   ============================================================ */
+.btn {
+  display: flex;
+  align-items: center;
+  padding: 0.48rem 0.85rem;
+
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+
+  color: var(--text-secondary);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color            var(--transition),
+    background-color var(--transition),
+    border-color     var(--transition),
+    transform        var(--transition);
+}
+
+/* Tactile slide — like a Braun function key engaging */
+.btn:hover {
+  color: var(--surface);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transform: translateX(3px);
+}
+
+.btn:active {
+  color: var(--surface);
+  background-color: oklch(from var(--primary) calc(l - 0.07) c h);
+  border-color:     oklch(from var(--primary) calc(l - 0.07) c h);
+  transform: translateX(1px); /* snaps back slightly — engaged */
+  transition-duration: 0.07s;
+}
+
+/* ============================================================
+   HEADER CONTROLS
+   ============================================================ */
+.header-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+/* Add-site button — purple outline at rest, fills on hover */
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--primary);
+  border-radius: var(--btn-radius);
+  color: var(--primary);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color            var(--transition),
+    background-color var(--transition);
+}
+
+.btn-add:hover {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.btn-add:active {
+  opacity: 0.8;
+  transition-duration: 0.07s;
+}
+
+/* Edit button — neutral outline at rest */
+.btn-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  color: var(--text-secondary);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color            var(--transition),
+    background-color var(--transition),
+    border-color     var(--transition);
+}
+
+.btn-edit:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.btn-edit.is-active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface);
+}
+
+/* ============================================================
+   EDIT MODE
+   ============================================================ */
+
+/* Link item wrapper — transparent to layout normally */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.link-item .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Drag handles — hidden until edit mode */
+.drag-handle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  font-size: 1rem;
+  line-height: 1;
+  user-select: none;
+  transition: color var(--transition);
+}
+
+/* Handles materialize from the left when edit mode activates */
+.link-grid.is-editing .drag-handle {
+  display: flex;
+  animation: handleIn 0.18s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes handleIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Exit overrides — handles retreat back left, delete buttons retreat right */
+.link-grid.is-editing.is-editing-exit .drag-handle {
+  animation: handleOut 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.link-grid.is-editing.is-editing-exit .delete-btn {
+  animation: deleteOut 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes handleOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-4px); }
+}
+
+@keyframes deleteOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(4px); }
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle:hover {
+  color: var(--text-primary);
+}
+
+/* Delete buttons — hidden until edit mode */
+.delete-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+/* Delete buttons materialize from the right */
+.link-grid.is-editing .delete-btn {
+  display: flex;
+  animation: deleteIn 0.18s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes deleteIn {
+  from { opacity: 0; transform: translateX(4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.delete-btn:hover {
+  color: oklch(52% 0.2 25);
+  background-color: oklch(52% 0.2 25 / 0.1);
+}
+
+/* In edit mode, block link navigation */
+.link-grid.is-editing .link-item .btn {
   pointer-events: none;
 }
 
-#tab-1:checked ~ .segmented-control__color {
-  transform: translateX(0);
-  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+/* Dragging states */
+.link-item.is-dragging,
+.group.is-dragging {
+  opacity: 0.35;
 }
 
-#tab-2:checked ~ .segmented-control__color {
-  transform: translateX(6.8rem);
-  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+/* Drop indicators for links (horizontal position markers) */
+.link-item.drop-before { box-shadow: 0 -2px 0 var(--primary); }
+.link-item.drop-after  { box-shadow: 0  2px 0 var(--primary); }
+
+/* Drop indicators for categories (outline) */
+.group.drop-before,
+.group.drop-after {
+  outline: 2px dashed var(--primary);
+  outline-offset: 4px;
 }
 
-#tab-3:checked ~ .segmented-control__color {
-  transform: translateX(13.6rem);
-  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+/* Empty group-links drop zone */
+.group-links.drag-over-links {
+  outline: 1px dashed var(--border);
+  outline-offset: 2px;
+  border-radius: 4px;
+  min-height: 2rem;
 }
 
-#tab-4:checked ~ .segmented-control__color {
-  transform: translateX(13.6rem);
-  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+/* ============================================================
+   DIALOG
+   ============================================================ */
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100vw - 2rem));
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 8px 32px oklch(0% 0 0 / 0.15);
+  color: var(--text-primary);
+  /* Reset browser default outline */
+  outline: none;
 }
 
-/* BUTTONS */
-.btn {
-  width: 15rem;
-  height: 4rem;
-  padding: 0.5rem 2rem;
-  border-radius: 1rem;
-  box-shadow: 0.3rem 0.3rem 0.6rem var(--greyLight-2), -0.2rem -0.2rem 0.5rem var(--white);
+dialog::backdrop {
+  background: oklch(0% 0 0 / 0.3);
+  backdrop-filter: blur(2px);
+}
+
+dialog[open] {
+  animation: dialogIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Dialog inner layout --- */
+#add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem;
+}
+
+.dialog-header {
   display: flex;
   align-items: center;
-  align-content: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: 0.3s ease;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.1rem;
 }
-.btn__primary {
-  background: var(--primary);
-  box-shadow: inset 0.2rem 0.2rem 1rem var(--primary-light), inset -0.2rem -0.2rem 1rem var(--primary-dark), 0.3rem 0.3rem 0.6rem var(--greyLight-2), -0.2rem -0.2rem 0.5rem var(--white);
-  color: var(--greyLight-1);
-}
-.btn__primary:hover {
-  color: var(--white);
-}
-.btn__primary:active {
-  box-shadow: inset 0.2rem 0.2rem 1rem var(--primary-dark), inset -0.2rem -0.2rem 1rem var(--primary-light);
-}
-.btn__secondary {
-  color: var(--greyDark);
-}
-.btn__secondary:hover {
+
+.dialog-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--primary);
-}
-.btn__secondary:active {
-  box-shadow: inset 0.2rem 0.2rem 0.5rem var(--greyLight-2), inset -0.2rem -0.2rem 0.5rem var(--white);
-}
-.btn p {
-  font-size: 1.6rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.btn-theme {
+.dialog-title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  border-radius: 1px;
+  opacity: 0.8;
+}
+
+.dialog-close {
+  background: none;
+  border: none;
+  padding: 0.35rem 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--text-muted);
   cursor: pointer;
-  transition: 0.3s ease;
-  color: var(--greyDark);
+  transition: color var(--transition);
+  border-radius: 3px;
 }
 
-/*# sourceMappingURL=output.css.map */
+.dialog-close:hover {
+  color: var(--text-primary);
+}
+
+/* --- Form fields --- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field-input {
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  color: var(--text-primary);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color var(--transition);
+  /* Remove browser chrome */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-input:focus {
+  border-color: var(--primary);
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: oklch(52% 0.2 25);
+  letter-spacing: 0.02em;
+}
+
+/* --- Dialog submit button --- */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.1rem;
+}
+
+.btn-submit {
+  padding: 0.5rem 1.25rem;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--btn-radius);
+  color: var(--surface);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    opacity var(--transition),
+    background-color var(--transition);
+}
+
+.btn-submit:hover {
+  opacity: 0.88;
+}
+
+.btn-submit:active {
+  opacity: 0.75;
+  transition-duration: 0.07s;
+}
+
+/* ============================================================
+   TOAST — Braun indicator strip
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--btn-radius);
+  box-shadow: 0 4px 20px oklch(0% 0 0 / 0.12);
+  color: var(--text-primary);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.toast.toast-enter {
+  animation: toastIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.toast.toast-exit {
+  animation: toastOut 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(4px); }
+}
+
+/* ============================================================
+   FOCUS-VISIBLE — keyboard navigation indicator
+   ============================================================ */
+.btn:focus-visible,
+.btn-add:focus-visible,
+.btn-edit:focus-visible,
+.btn-submit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-theme:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.dialog-close:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .header-controls {
+    align-items: center;
+  }
+
+  .btn-theme {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .link-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .clock-block,
+  .header-controls,
+  .clock-colon,
+  .group,
+  .drag-handle,
+  .delete-btn,
+  .link-grid.is-editing.is-editing-exit .drag-handle,
+  .link-grid.is-editing.is-editing-exit .delete-btn,
+  .toast {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn,
+  .btn-theme,
+  .toggle-knob,
+  .toggle-track {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

@@ -2,191 +2,184 @@
 <html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" type="text/css" href="normalize.css"/>
-    <link rel="stylesheet" type="text/css" href="output.css"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página inicial</title>
     <link rel="shortcut icon" type="image/x-icon" href="/favicon/home-16.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/home-16.png">
+    <link rel="stylesheet" type="text/css" href="normalize.css"/>
+    <link rel="stylesheet" type="text/css" href="output.css"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
     <script defer src="main.js"></script>
-
 </head>
 <body>
-    <nav>
-        <a class="btn btn__secondary" href='https://www.3dfordesigners.com/products/intro-to-cinema-4d-for-designers' target="_blank">
-            <p>3D For Designers</p>
-        </a>
+    <div class="panel">
 
-        <a class="btn btn__secondary" href='https://www.amazon.com.br/' target="_blank">
-            <p>Amazon</p>
-        </a>
+        <header class="panel-header">
+            <div class="clock-block">
+                <time class="clock-time" id="clock" aria-label="hora atual">
+                    <span id="clock-h">--</span><span class="clock-colon" aria-hidden="true">:</span><span id="clock-m">--</span>
+                </time>
+                <span class="clock-date" id="date">&nbsp;</span>
+                <span class="clock-greeting" id="greeting" aria-live="polite"></span>
+            </div>
+            <div class="header-controls">
+                <button class="btn-add" id="open-dialog" aria-label="Adicionar site">
+                    <span aria-hidden="true">＋</span> Adicionar site
+                </button>
+                <button class="btn-edit" id="toggle-edit" aria-pressed="false">Editar</button>
+                <button class="btn-theme" data-theme-toggle aria-label="Mudar tema">
+                    <div class="toggle-track">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span class="toggle-label" id="theme-label">Claro</span>
+                </button>
+            </div>
+        </header>
 
-        <a class="btn btn__secondary" href='https://www.are.na/' target="_blank">
-            <p>are.na</p>
-        </a>
+        <dialog id="add-dialog" aria-labelledby="dialog-title">
+            <form id="add-form" novalidate>
+                <div class="dialog-header">
+                    <h2 class="dialog-title" id="dialog-title">Adicionar site</h2>
+                    <button type="button" class="dialog-close" id="close-dialog" aria-label="Fechar">×</button>
+                </div>
 
-        <a class="btn btn__secondary" href='https://codepen.io/' target="_blank">
-            <p>CodePen</p>
-        </a>
+                <div class="field">
+                    <label class="field-label" for="site-url">URL</label>
+                    <input class="field-input" type="url" id="site-url"
+                           placeholder="https://exemplo.com" autocomplete="url" required>
+                    <span class="field-error" id="url-error" hidden>URL inválida</span>
+                </div>
 
-        <a class="btn btn__secondary" href='https://rastreamento.correios.com.br/app/index.php' target="_blank">
-            <p>Correios</p>
-        </a>
+                <div class="field">
+                    <label class="field-label" for="site-name">Nome</label>
+                    <input class="field-input" type="text" id="site-name"
+                           placeholder="Nome que aparece na lista" required>
+                    <span class="field-error" id="name-error" hidden>Informe um nome</span>
+                </div>
 
-        <a class="btn btn__secondary" href='https://www.domestika.org/' target="_blank">
-            <p>Domestika</p>
-        </a>
+                <div class="field">
+                    <label class="field-label" for="site-category">Categoria</label>
+                    <select class="field-input field-select" id="site-category" required>
+                        <option value="">Escolher categoria…</option>
+                        <!-- populated by JS -->
+                        <option value="__new__">＋ Nova categoria</option>
+                    </select>
+                    <span class="field-error" id="cat-error" hidden>Escolha uma categoria</span>
+                </div>
 
-        <a class="btn btn__secondary" href='https://dribbble.com/' target="_blank">
-            <p>Dribbble</p>
-        </a>
+                <div class="field" id="new-category-field" hidden>
+                    <label class="field-label" for="new-category-name">Nome da nova categoria</label>
+                    <input class="field-input" type="text" id="new-category-name"
+                           placeholder="ex: Finanças">
+                    <span class="field-error" id="newcat-error" hidden>Informe o nome da categoria</span>
+                </div>
 
-        <a class="btn btn__secondary" href='https://www.dropbox.com/' target="_blank">
-            <p>Dropbox</p>
-        </a>
+                <div class="dialog-actions">
+                    <button type="submit" class="btn-submit">Adicionar</button>
+                </div>
+            </form>
+        </dialog>
 
-        <a class="btn btn__secondary" href='https://www.facebook.com/' target="_blank">
-            <p>Facebook</p>
-        </a>
+        <main class="link-grid">
 
-        <a class="btn btn__secondary" href='https://cursos.fluencyacademy.io/library' target="_blank">
-            <p>Fluency Academy</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Criação</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://www.3dfordesigners.com/products/intro-to-cinema-4d-for-designers" target="_blank" rel="noopener noreferrer">3D For Designers</a>
+                    <a class="btn" href="https://www.are.na/" target="_blank" rel="noopener noreferrer">are.na</a>
+                    <a class="btn" href="https://codepen.io/" target="_blank" rel="noopener noreferrer">CodePen</a>
+                    <a class="btn" href="https://www.domestika.org/" target="_blank" rel="noopener noreferrer">Domestika</a>
+                    <a class="btn" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble</a>
+                    <a class="btn" href="https://br.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                    <a class="btn" href="https://timrodenbroeker.de/" target="_blank" rel="noopener noreferrer">Tim Rodenbröker</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://www.goodreads.com/' target="_blank">
-            <p>Goodreads</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Social</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a class="btn" href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <a class="btn" href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer">Tumblr</a>
+                    <a class="btn" href="https://twitter.com/home" target="_blank" rel="noopener noreferrer">Twitter</a>
+                    <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://drive.google.com/drive/u/0/my-drive' target="_blank">
-            <p>Google Drive</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Entretenimento</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://play.hbomax.com/" target="_blank" rel="noopener noreferrer">HBO Max</a>
+                    <a class="btn" href="https://www.hoyolab.com/" target="_blank" rel="noopener noreferrer">Hoyolab</a>
+                    <a class="btn" href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
+                    <a class="btn" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">Prime Video</a>
+                    <a class="btn" href="https://www.starplus.com/home" target="_blank" rel="noopener noreferrer">Star+</a>
+                    <a class="btn" href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch</a>
+                    <a class="btn" href="https://ultra.tf/" target="_blank" rel="noopener noreferrer">Ultra</a>
+                    <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://keep.google.com/u/0/' target="_blank">
-            <p>Google Keep</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Aprendizado</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://cursos.fluencyacademy.io/library" target="_blank" rel="noopener noreferrer">Fluency Academy</a>
+                    <a class="btn" href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer">Goodreads</a>
+                    <a class="btn" href="https://moodle.ufsc.br/" target="_blank" rel="noopener noreferrer">Moodle</a>
+                    <a class="btn" href="https://skillshare.com/" target="_blank" rel="noopener noreferrer">Skillshare</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://translate.google.com/' target="_blank">
-            <p>Google Translate</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Produtividade</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer">Dropbox</a>
+                    <a class="btn" href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer">Google Drive</a>
+                    <a class="btn" href="https://keep.google.com/u/0/" target="_blank" rel="noopener noreferrer">Google Keep</a>
+                    <a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a>
+                    <a class="btn" href="https://app.milanote.com/" target="_blank" rel="noopener noreferrer">Milanote</a>
+                    <a class="btn" href="https://miro.com/app/" target="_blank" rel="noopener noreferrer">Miro</a>
+                    <a class="btn" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer">Notion</a>
+                    <a class="btn" href="https://mail.protonmail.com/login" target="_blank" rel="noopener noreferrer">Proton Mail</a>
+                    <a class="btn" href="https://app.raindrop.io/" target="_blank" rel="noopener noreferrer">Raindrop</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://play.hbomax.com/' target="_blank">
-            <p>HBO Max</p>
-        </a>
+            <section class="group">
+                <header class="group-header">
+                    <span class="group-label">Compras</span>
+                    <span class="group-rule"></span>
+                </header>
+                <div class="group-links">
+                    <a class="btn" href="https://www.amazon.com.br/" target="_blank" rel="noopener noreferrer">Amazon</a>
+                    <a class="btn" href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener noreferrer">Correios</a>
+                    <a class="btn" href="https://purchase.hotmart.com/purchase" target="_blank" rel="noopener noreferrer">Hotmart</a>
+                    <a class="btn" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">Mercado Livre</a>
+                    <a class="btn" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">Shopee</a>
+                </div>
+            </section>
 
-        <a class="btn btn__secondary" href='https://purchase.hotmart.com/purchase' target="_blank">
-            <p>Hotmart</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.hoyolab.com/' target="_blank">
-            <p>Hoyolab</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.instagram.com/' target="_blank">
-            <p>Instagram</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.justwatch.com/' target="_blank">
-            <p>JustWatch</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.mercadolivre.com.br/' target="_blank">
-            <p>Mercado Livre</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://app.milanote.com/' target="_blank">
-            <p>Milanote</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://miro.com/app/' target="_blank">
-            <p>Miro</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://moodle.ufsc.br/' target="_blank">
-            <p>Moodle</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.notion.so/' target="_blank">
-            <p>Notion</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://br.pinterest.com/' target="_blank">
-            <p>Pinterest</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.primevideo.com/' target="_blank">
-            <p>Prime Video</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://mail.protonmail.com/login' target="_blank">
-            <p>Proton Mail</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://app.raindrop.io/' target="_blank">
-            <p>Raindrop</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.reddit.com/' target="_blank">
-            <p>Reddit</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://shopee.com.br/' target="_blank">
-            <p>Shopee</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://skillshare.com/' target="_blank">
-            <p>Skillshare</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.starplus.com/home' target="_blank">
-            <p>Star+</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://web.telegram.org/k/' target="_blank">
-            <p>Telegram</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://timrodenbroeker.de/' target="_blank">
-            <p>Tim Rodenbröker</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.tumblr.com/' target="_blank">
-            <p>Tumblr</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.twitch.tv/' target="_blank">
-            <p>Twitch</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://twitter.com/home' target="_blank">
-            <p>Twitter</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://ultra.tf/' target="_blank">
-            <p>Ultra</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://web.whatsapp.com/' target="_blank">
-            <p>WhatsApp</p>
-        </a>
-
-        <a class="btn btn__secondary" href='https://www.youtube.com/' target="_blank">
-            <p>YouTube</p>
-        </a>
-    </nav>
-
-    <div class="menu">
-        <a
-        type="button"
-        class="btn-theme"
-        data-theme-toggle
-        aria-label="Change theme"
-        >Change theme</a>
+        </main>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     </div>
-
 </body>
 </html>
-
