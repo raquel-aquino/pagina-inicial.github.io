@@ -39,7 +39,149 @@
         </div>
     </div>
 
-    <!-- Hero: clock + grain sphere -->
+    <!-- Scientific illustration — fixed background decoration -->
+    <div class="hero-sphere" aria-hidden="true">
+
+        <!-- SUN — shown in light mode -->
+        <svg class="illus-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+            <defs>
+                <filter id="f-grain-sun" x="-5%" y="-5%" width="110%" height="110%"
+                        color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.88"
+                                  numOctaves="4" stitchTiles="stitch" result="noise"/>
+                    <feColorMatrix in="noise" type="matrix"
+                        values="0 0 0 0 0
+                                0 0 0 0 0
+                                0 0 0 0 0
+                                4 0 0 0 -1.6"
+                        result="grain"/>
+                    <feComposite in="SourceGraphic" in2="grain" operator="in"/>
+                </filter>
+
+                <!-- Lit from top-left -->
+                <radialGradient id="sun-grd" cx="38%" cy="33%" r="66%">
+                    <stop offset="0%"   stop-color="white" stop-opacity="1"/>
+                    <stop offset="42%"  stop-color="white" stop-opacity="0.9"/>
+                    <stop offset="72%"  stop-color="white" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="white" stop-opacity="0.02"/>
+                </radialGradient>
+
+                <mask id="sun-mask">
+                    <circle cx="250" cy="250" r="135" fill="url(#sun-grd)"/>
+                </mask>
+            </defs>
+
+            <!-- Corona rings — dashed -->
+            <circle cx="250" cy="250" r="162" fill="none" stroke="currentColor"
+                    stroke-width="0.5" stroke-dasharray="2 5" opacity="0.15"/>
+            <circle cx="250" cy="250" r="200" fill="none" stroke="currentColor"
+                    stroke-width="0.4" stroke-dasharray="1.5 7" opacity="0.09"/>
+
+            <!-- Solar rays — 12 at 30° intervals, varying lengths -->
+            <g opacity="0.18" stroke="currentColor" stroke-width="0.6" stroke-linecap="round">
+                <line x1="390" y1="250" x2="450" y2="250"/>
+                <line x1="371" y1="320" x2="410" y2="343"/>
+                <line x1="320" y1="371" x2="348" y2="419"/>
+                <line x1="250" y1="390" x2="250" y2="450"/>
+                <line x1="180" y1="371" x2="152" y2="406"/>
+                <line x1="129" y1="320" x2="98"  y2="338"/>
+                <line x1="110" y1="250" x2="45"  y2="250"/>
+                <line x1="129" y1="180" x2="96"  y2="161"/>
+                <line x1="180" y1="129" x2="155" y2="85"/>
+                <line x1="250" y1="110" x2="250" y2="50"/>
+                <line x1="320" y1="129" x2="343" y2="90"/>
+                <line x1="371" y1="180" x2="419" y2="152"/>
+            </g>
+
+            <!-- Solar disk outline -->
+            <circle cx="250" cy="250" r="135"
+                    fill="none" stroke="currentColor"
+                    stroke-width="0.6" opacity="0.22"/>
+
+            <!-- Solar disk with grain texture -->
+            <circle cx="250" cy="250" r="135"
+                    fill="currentColor"
+                    mask="url(#sun-mask)"
+                    filter="url(#f-grain-sun)"/>
+
+            <!-- Technical annotations -->
+            <g opacity="0.35" font-family="monospace" fill="currentColor" font-size="7.5">
+                <line x1="106" y1="171" x2="181" y2="196" stroke="currentColor" stroke-width="0.5"/>
+                <text x="100" y="168" text-anchor="end">PHOTOSPHERE [5,778 K]</text>
+
+                <line x1="106" y1="295" x2="185" y2="272" stroke="currentColor" stroke-width="0.5"/>
+                <text x="100" y="292" text-anchor="end">SOLAR LIMB</text>
+            </g>
+        </svg>
+
+        <!-- MOON — shown in dark mode -->
+        <svg class="illus-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+            <defs>
+                <filter id="f-grain-moon" x="-5%" y="-5%" width="110%" height="110%"
+                        color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.88"
+                                  numOctaves="4" stitchTiles="stitch" result="noise"/>
+                    <feColorMatrix in="noise" type="matrix"
+                        values="0 0 0 0 0
+                                0 0 0 0 0
+                                0 0 0 0 0
+                                4 0 0 0 -1.6"
+                        result="grain"/>
+                    <feComposite in="SourceGraphic" in2="grain" operator="in"/>
+                </filter>
+
+                <!-- Lit from the right — crescent faces right -->
+                <radialGradient id="moon-grd" cx="78%" cy="38%" r="65%">
+                    <stop offset="0%"   stop-color="white" stop-opacity="1"/>
+                    <stop offset="40%"  stop-color="white" stop-opacity="0.88"/>
+                    <stop offset="72%"  stop-color="white" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="white" stop-opacity="0.02"/>
+                </radialGradient>
+
+                <!-- Combined mask: crescent shape (shadow circle cuts left) + lighting gradient -->
+                <mask id="moon-mask">
+                    <circle cx="250" cy="250" r="240" fill="url(#moon-grd)"/>
+                    <circle cx="150" cy="240" r="225" fill="black"/>
+                </mask>
+            </defs>
+
+            <!-- Full circle outline — very faint -->
+            <circle cx="250" cy="250" r="240"
+                    fill="none" stroke="currentColor"
+                    stroke-width="0.6" opacity="0.18"/>
+
+            <!-- Terminator arc — right-side arc of the shadow circle, tip to tip -->
+            <path d="M 188 19 A 225 225 0 0 1 143 464"
+                  fill="none" stroke="currentColor"
+                  stroke-width="0.6" opacity="0.28"/>
+
+            <!-- Moon crescent with grain texture -->
+            <circle cx="250" cy="250" r="240"
+                    fill="currentColor"
+                    mask="url(#moon-mask)"
+                    filter="url(#f-grain-moon)"/>
+
+            <!-- Craters — faint outlines within crescent -->
+            <g opacity="0.2" fill="none" stroke="currentColor" stroke-width="0.5">
+                <circle cx="420" cy="215" r="18"/>
+                <circle cx="448" cy="275" r="9"/>
+                <circle cx="408" cy="320" r="23"/>
+                <circle cx="385" cy="230" r="11"/>
+            </g>
+
+            <!-- Technical annotations — in the dark concave space -->
+            <g opacity="0.35" font-family="monospace" fill="currentColor" font-size="7.5">
+                <line x1="146" y1="155" x2="225" y2="185" stroke="currentColor" stroke-width="0.5"/>
+                <text x="140" y="152" text-anchor="end">TERMINATOR LINE</text>
+
+                <line x1="146" y1="325" x2="385" y2="298" stroke="currentColor" stroke-width="0.5"/>
+                <text x="140" y="322" text-anchor="end">REGOLITH [ANORTHOSITE]</text>
+            </g>
+        </svg>
+
+    </div>
+
+    <!-- Hero: clock -->
     <header class="panel-header">
         <div class="clock-block">
             <time class="clock-time" id="clock" aria-label="hora atual">
@@ -47,79 +189,6 @@
             </time>
             <span class="clock-date" id="date">&nbsp;</span>
             <span class="clock-greeting" id="greeting" aria-live="polite"></span>
-        </div>
-
-        <!-- Grain sphere — the stochastic half-sphere illustration -->
-        <div class="hero-sphere" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-                <defs>
-                    <!-- Grain / stochastic threshold filter -->
-                    <filter id="f-grain" x="-5%" y="-5%" width="110%" height="110%"
-                            color-interpolation-filters="sRGB">
-                        <!-- Fractal noise texture -->
-                        <feTurbulence type="fractalNoise" baseFrequency="0.88"
-                                      numOctaves="4" stitchTiles="stitch" result="noise"/>
-                        <!-- Threshold to binary grain: A = 4×R_noise − 1.6 (≈50% density) -->
-                        <feColorMatrix in="noise" type="matrix"
-                            values="0 0 0 0 0
-                                    0 0 0 0 0
-                                    0 0 0 0 0
-                                    4 0 0 0 -1.6"
-                            result="grain"/>
-                        <!-- Clip grain to the source shape -->
-                        <feComposite in="SourceGraphic" in2="grain" operator="in"/>
-                    </filter>
-
-                    <!-- Radial gradient mask: lit top-right → shadow bottom-left -->
-                    <radialGradient id="sph-light" cx="67%" cy="32%" r="66%">
-                        <stop offset="0%"   stop-color="white" stop-opacity="1"/>
-                        <stop offset="38%"  stop-color="white" stop-opacity="0.92"/>
-                        <stop offset="68%"  stop-color="white" stop-opacity="0.38"/>
-                        <stop offset="100%" stop-color="white" stop-opacity="0.02"/>
-                    </radialGradient>
-
-                    <!-- Apply lighting gradient as an alpha mask on the grain sphere -->
-                    <mask id="sph-mask">
-                        <circle cx="250" cy="250" r="244" fill="url(#sph-light)"/>
-                    </mask>
-
-                    <!-- Clip sphere to right half only -->
-                    <clipPath id="sph-clip-r">
-                        <rect x="250" y="0" width="250" height="500"/>
-                    </clipPath>
-                </defs>
-
-                <!-- Full circle outline — very faint ring -->
-                <circle cx="250" cy="250" r="244"
-                        fill="none" stroke="currentColor"
-                        stroke-width="0.6" opacity="0.18"/>
-
-                <!-- Left-half arc — slightly more visible (the "empty" hemisphere) -->
-                <!-- Arc from top (250,6) to bottom (250,494) going left -->
-                <path d="M 250 6 A 244 244 0 0 0 250 494"
-                      fill="none" stroke="currentColor"
-                      stroke-width="0.6" opacity="0.32"/>
-
-                <!-- Grain sphere — right half only, masked by radial gradient -->
-                <circle cx="250" cy="250" r="244"
-                        fill="currentColor"
-                        clip-path="url(#sph-clip-r)"
-                        mask="url(#sph-mask)"
-                        filter="url(#f-grain)"/>
-
-                <!-- Technical annotations — in the left empty space -->
-                <g opacity="0.35" font-family="monospace" fill="currentColor" font-size="7.5">
-                    <!-- Annotation 1: pointing to the left arc curve -->
-                    <line x1="136" y1="190" x2="214" y2="225"
-                          stroke="currentColor" stroke-width="0.5"/>
-                    <text x="130" y="187" text-anchor="end">CUBIC BEZIER [75,25 25,75]</text>
-
-                    <!-- Annotation 2: pointing to the grain threshold boundary -->
-                    <line x1="130" y1="328" x2="228" y2="312"
-                          stroke="currentColor" stroke-width="0.5"/>
-                    <text x="124" y="325" text-anchor="end">STOCHASTIC THRESHOLD</text>
-                </g>
-            </svg>
         </div>
     </header>
 
