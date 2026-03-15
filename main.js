@@ -8,11 +8,53 @@ const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', '
 /* ============================================================
    CLOCK
    ============================================================ */
+const GREETINGS = {
+  dawn:  [ // 05–08
+    'SYS.BOOT — REINITIALIZING CORTEX',
+    'SIGNAL LOCK ░░▒▓ ACQUIRED',
+    '▓▒░ NEURAL SYNC... 04%',
+    'WAKE SEQUENCE > INITIATED',
+    'ERR: DREAM_STATE.exe TERMINATED',
+  ],
+  morning: [ // 08–12
+    'UPLINK ██░░ STABLE',
+    'CHRONO-NODE CALIBRATED',
+    'OBJ: SURVIVE THE CYCLE',
+    '▒▓ COGNITIVE LOAD: NOMINAL',
+    'SECTOR CLEAR — PROCEED',
+  ],
+  afternoon: [ // 12–18
+    'MID-CYCLE ANOMALY DETECTED',
+    'ENTROPY: INCREASING ░░▓',
+    'TRANSMISSION: HALF-LIFE',
+    'CORE TEMP ▓▓▒░ CRITICAL',
+    '// TODO: DO NOT CRASH',
+  ],
+  night: [ // 18–22
+    'GRID GOING DARK ▓▒░',
+    'SIGNAL DEGRADED — HOLD',
+    'CYCLE END PROTOCOL: ACTIVE',
+    'MEMORY DUMP IN PROGRESS…',
+    'DISCONNECT > Y / N █',
+  ],
+  latenight: [ // 22–05
+    'ERR: REALITY.dll NOT FOUND',
+    '░▒▓ VOID MODE ENGAGED ▓▒░',
+    'UNAUTHORIZED SESSION DETECTED',
+    'SYS.SLEEP OVERRIDE — WHY?',
+    '■■■■■■■■■■■■■■■■',
+  ],
+};
+
 function getGreeting() {
   const h = new Date().getHours();
-  if (h >= 5  && h < 12) return 'Bom dia';
-  if (h >= 12 && h < 18) return 'Boa tarde';
-  return 'Boa noite';
+  const pool =
+    h >= 5  && h < 8  ? GREETINGS.dawn      :
+    h >= 8  && h < 12 ? GREETINGS.morning   :
+    h >= 12 && h < 18 ? GREETINGS.afternoon :
+    h >= 18 && h < 22 ? GREETINGS.night     :
+                        GREETINGS.latenight;
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function updateClock() {
